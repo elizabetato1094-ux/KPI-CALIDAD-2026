@@ -854,34 +854,7 @@
         document.getElementById('cardKpi3NcAmount').textContent = `$${Math.round(lastValid.ncInv / 1000000).toLocaleString('en-US')} M`;
         document.getElementById('cardKpi3TotalAmount').textContent = `$${Math.round(lastValid.totalInv / 1000000).toLocaleString('en-US')} M`;
         document.getElementById('kpi3EvolText').innerHTML = `Último registro (<b>${lastValid.period}</b>): <b>${lastPct}%</b> NC`;
-    }
-
-            periodsKpi3.forEach(p => {
-                if (p.totalInv > 1) {
-                    lastValid = p;
-                    const pct = (p.ncInv / p.totalInv) * 100;
-                    if (pct > maxPct) {
-                        maxPct = pct;
-                        maxPeriod = p.period.substring(0, 3);
-                    }
-                    const ok = pct <= TARGET_KPI3;
-                    tbody.innerHTML += `
-                        <tr class="hover:bg-slate-800/40 transition-colors">
-                            <td class="px-5 py-3 font-sans font-semibold text-white">${p.period}</td>
-                            <td class="px-5 py-3 text-right text-slate-300">$${p.totalInv.toLocaleString('es-CO', { maximumFractionDigits: 0 })}</td>
-                            <td class="px-5 py-3 text-right text-rose-400">$${p.ncInv.toLocaleString('es-CO', { maximumFractionDigits: 0 })}</td>
-                            <td class="px-5 py-3 text-right font-bold ${ok ? 'text-emerald-400' : 'text-rose-400'}">${pct.toFixed(2)}%</td>
-                            <td class="px-5 py-3 text-center text-slate-400">≤ 15.00%</td>
-                            <td class="px-5 py-3 text-center">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-sans font-bold ${ok ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'}">
-                                    ${ok ? 'Cumple Meta' : 'Fuera de Meta'}
-                                </span>
-                            </td>
-                        </tr>
-                    `;
-                }
-            });
-
+                
             const lastPct = ((lastValid.ncInv / lastValid.totalInv) * 100).toFixed(2);
             const diff = (parseFloat(lastPct) - TARGET_KPI3).toFixed(2);
             document.getElementById('cardKpi3LastPct').textContent = `${lastPct}%`;

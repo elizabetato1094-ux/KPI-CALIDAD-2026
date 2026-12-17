@@ -833,28 +833,7 @@
 
             // 3. Resumen KPI 3 y Tabla
             let maxPct = 0, maxPeriod = '';
-        let lastValid = periodsKpi3[0];
-
-        periodsKpi3.forEach(p => {
-            if (p.totalInv > 1) {
-                lastValid = p;
-                const pct = (p.ncInv / p.totalInv) * 100;
-                if (pct > maxPct) {
-                    maxPct = pct;
-                    maxPeriod = p.period.substring(0, 3);
-                }
-            }
-        });
-
-        const lastPct = ((lastValid.ncInv / lastValid.totalInv) * 100).toFixed(2);
-        const diff = (parseFloat(lastPct) - TARGET_KPI3).toFixed(2);
-        document.getElementById('cardKpi3LastPct').textContent = `${lastPct}%`;
-        document.getElementById('cardKpi3MaxPct').textContent = `${maxPct.toFixed(2)}% (${maxPeriod})`;
-        document.getElementById('cardKpi3Trend').textContent = diff > 0 ? `Desviado +${diff}%` : `En Meta (${diff}%)`;
-        document.getElementById('cardKpi3NcAmount').textContent = `$${Math.round(lastValid.ncInv / 1000000).toLocaleString('en-US')} M`;
-        document.getElementById('cardKpi3TotalAmount').textContent = `$${Math.round(lastValid.totalInv / 1000000).toLocaleString('en-US')} M`;
-        document.getElementById('kpi3EvolText').innerHTML = `Último registro (<b>${lastValid.period}</b>): <b>${lastPct}%</b> NC`;
-    }
+            let lastValid = periodsKpi3[0];
 
             periodsKpi3.forEach(p => {
                 if (p.totalInv > 1) {

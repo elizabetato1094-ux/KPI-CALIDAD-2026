@@ -40,7 +40,7 @@
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-semibold rounded-full border border-emerald-500/20">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Gestión 2025 - 2026 | Metas Calidad Fijas
+                    Gestión 2025 - 2026 | Corte Noviembre
                 </span>
             </div>
         </div>
@@ -63,14 +63,19 @@
                     <i data-lucide="circle-dollar-sign" class="w-4 h-4"></i> KPI 3: Obsolescencia $ Inventario NC
                 </button>
             </div>
-            
-            <button onclick="toggleEditModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold shadow transition-all flex items-center gap-1.5">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Actualizar / Editar Datos Mensuales
-            </button>
+
+            <div class="flex flex-wrap gap-2">
+                <button onclick="exportDataJSON()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar JSON
+                </button>
+                <button onclick="toggleEditModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold shadow transition-all flex items-center gap-1.5">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Actualizar / Editar Datos Mensuales
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- MODAL DE EDICIÓN DE DATOS EN TIEMPO REAL -->
+    <!-- MODAL DE EDICIÓN DE DATOS -->
     <div id="editModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl p-6 shadow-2xl relative my-8">
             <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
@@ -83,7 +88,6 @@
                 </button>
             </div>
 
-            <!-- Selector de KPI a Editar -->
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-medium text-slate-400 mb-1">Seleccionar KPI a Actualizar:</label>
@@ -97,9 +101,13 @@
                 <form id="dataEditForm" onsubmit="handleDataUpdate(event)" class="space-y-4">
                     <div id="dynamicFormFields" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
-                    <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                    <p class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+                        Nota: Guardar aquí actualiza tu navegador. Para que otras personas vean el cambio en GitHub Pages, usa <b>Exportar JSON</b> o pega los valores en el código y haz commit.
+                    </p>
+
+                    <div class="flex flex-wrap justify-between items-center gap-2 pt-4 border-t border-slate-800">
                         <button type="button" onclick="resetToDefaultData()" class="px-3 py-2 text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-lg transition-all">
-                            Restablecer Datos Originales
+                            Restablecer Datos Noviembre
                         </button>
                         <div class="flex gap-2">
                             <button type="button" onclick="toggleEditModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold">
@@ -117,97 +125,95 @@
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- METRICAS DE RESUMEN EJECUTIVO (CARDS SUPERIORES) -->
+        <!-- MÉTRICAS DE RESUMEN EJECUTIVO -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            
             <!-- KPI 1 Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden shadow-sm hover:border-indigo-500/50 transition-all">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm hover:border-indigo-500/50 transition-all">
                 <div class="flex justify-between items-start">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">KPI 1: Ton Retenidas</p>
                             <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">Meta: ≤ 2.00%</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-white" id="cardKpi1Fab">10,617.7 <span class="text-xs font-normal text-slate-400">Ton Fab</span></h3>
+                        <h3 class="text-2xl font-bold text-white" id="cardKpi1Fab">0 <span class="text-xs font-normal text-slate-400">Ton Fab</span></h3>
                     </div>
                     <span id="cardKpi1StatusBadge" class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">
                         <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                     </span>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                    <span>Retenidas: <b class="text-amber-400" id="cardKpi1Ret">52.27 T</b></span>
-                    <span>Actual: <b class="text-indigo-400" id="cardKpi1Pct">0.49%</b></span>
+                    <span>Retenidas: <b class="text-amber-400" id="cardKpi1Ret">0 T</b></span>
+                    <span>Actual: <b class="text-indigo-400" id="cardKpi1Pct">0.00%</b></span>
                 </div>
             </div>
 
-            <!-- KPI 2 Card 2025 vs 2026 -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden shadow-sm hover:border-indigo-500/50 transition-all">
+            <!-- KPI 2 Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm hover:border-indigo-500/50 transition-all">
                 <div class="flex justify-between items-start">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">KPI 2: Reclamaciones</p>
                             <span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">Meta: ≤ 25 Casos</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-emerald-400" id="cardKpi2Total2026">28 <span class="text-xs font-normal text-slate-400">Casos</span></h3>
+                        <h3 class="text-2xl font-bold text-emerald-400" id="cardKpi2Total2026">0 <span class="text-xs font-normal text-slate-400">Casos</span></h3>
                     </div>
                     <span id="cardKpi2StatusBadge" class="p-2 bg-rose-500/10 text-rose-400 rounded-lg border border-rose-500/20">
                         <i data-lucide="alert-triangle" class="w-5 h-5"></i>
                     </span>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                    <span>Año 2025: <b id="cardKpi2Total2025">38 Casos</b></span>
-                    <span class="text-emerald-400 font-semibold" id="cardKpi2Var">-26.3% vs 2025</span>
+                    <span>Año 2025: <b id="cardKpi2Total2025">0 Casos</b></span>
+                    <span class="text-emerald-400 font-semibold" id="cardKpi2Var">0% vs 2025</span>
                 </div>
             </div>
 
-            <!-- KPI 3 Card Obsolescencia -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden shadow-sm hover:border-indigo-500/50 transition-all">
+            <!-- KPI 3 Card % -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm hover:border-indigo-500/50 transition-all">
                 <div class="flex justify-between items-start">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">KPI 3: Obsolescencia</p>
                             <span class="px-1.5 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded border border-sky-500/30">Meta: ≤ 15.00%</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-sky-400" id="cardKpi3LastPct">15.85%</h3>
+                        <h3 class="text-2xl font-bold text-sky-400" id="cardKpi3LastPct">0.00%</h3>
                     </div>
                     <span id="cardKpi3StatusBadge" class="p-2 bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">
                         <i data-lucide="clock" class="w-5 h-5"></i>
                     </span>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                    <span>Pico Máx: <b class="text-rose-400" id="cardKpi3MaxPct">27.19% (Sep)</b></span>
-                    <span class="text-amber-400 font-semibold" id="cardKpi3Trend">Desviado +0.85%</span>
+                    <span>Pico Máx: <b class="text-rose-400" id="cardKpi3MaxPct">0%</b></span>
+                    <span class="text-amber-400 font-semibold" id="cardKpi3Trend">-</span>
                 </div>
             </div>
 
-            <!-- KPI 3 Valor Moneda -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden shadow-sm hover:border-indigo-500/50 transition-all">
+            <!-- KPI 3 Card Valor -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm hover:border-indigo-500/50 transition-all">
                 <div class="flex justify-between items-start">
                     <div>
                         <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Monto Inventario NC</p>
-                        <h3 class="text-xl font-bold text-rose-400 mt-1" id="cardKpi3NcAmount">$1,525 M</h3>
+                        <h3 class="text-xl font-bold text-rose-400 mt-1" id="cardKpi3NcAmount">$0 M</h3>
                     </div>
                     <span class="p-2 bg-rose-500/10 text-rose-400 rounded-lg border border-rose-500/20">
                         <i data-lucide="dollar-sign" class="w-5 h-5"></i>
                     </span>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                    <span>Inv. Total: <b id="cardKpi3TotalAmount">$9,620 M</b></span>
+                    <span>Inv. Total: <b id="cardKpi3TotalAmount">$0 M</b></span>
                     <span>Impacto Financiero</span>
                 </div>
             </div>
-
         </div>
 
-        <!-- SECCIÓN KPI 1: TONELADAS RETENIDAS Y FABRICADAS -->
+        <!-- SECCIÓN KPI 1 -->
         <section id="section-kpi1" class="space-y-4">
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2 py-0.5 text-[10px] font-bold bg-indigo-500/20 text-indigo-300 rounded border border-indigo-500/30">KPI 1</span>
                             <h2 class="text-base font-semibold text-white">% Toneladas Retenidas / Fabricadas por Línea</h2>
-                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full">🎯 Meta Fija: ≤ 2.00%</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full">Meta Fija: ≤ 2.00%</span>
                         </div>
                         <p class="text-xs text-slate-400 mt-0.5">Comportamiento mensual con línea punteada amarilla indicando la Meta Tolerada Máxima (2.00%)</p>
                     </div>
@@ -223,10 +229,8 @@
             </div>
         </section>
 
-        <!-- SECCIÓN KPI 2 Y KPI 3 EN PARALELO EN VISTA GENERAL -->
+        <!-- SECCIÓN KPI 2 Y KPI 3 -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            
-            <!-- SECCIÓN KPI 2: RECLAMACIONES PROCEDENTES -->
             <section id="section-kpi2" class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-2">
@@ -234,10 +238,9 @@
                             <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">KPI 2</span>
                             <h2 class="text-base font-semibold text-white">Reclamaciones Procedentes (2025 vs 2026)</h2>
                         </div>
-                        <span class="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full">🎯 Meta 2026: ≤ 25 Casos</span>
+                        <span class="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full">Meta 2026: ≤ 25 Casos</span>
                     </div>
                     <p class="text-xs text-slate-400 mb-2">Comparativo mensual (Mes 1 a Mes 12) con desglose automático por línea</p>
-                    
                     <div class="h-80 w-full pt-2">
                         <canvas id="chartKpi2"></canvas>
                     </div>
@@ -246,24 +249,23 @@
                 <div class="mt-4 pt-3 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                     <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
                         <span class="text-slate-400 block text-[10px]">ADI (2026)</span>
-                        <span class="font-bold text-indigo-400" id="kpi2LineAdi">3 reclamos</span>
+                        <span class="font-bold text-indigo-400" id="kpi2LineAdi">0 reclamos</span>
                     </div>
                     <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
                         <span class="text-slate-400 block text-[10px]">LAM (2026)</span>
-                        <span class="font-bold text-sky-400" id="kpi2LineLam">9 reclamos</span>
+                        <span class="font-bold text-sky-400" id="kpi2LineLam">0 reclamos</span>
                     </div>
                     <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
                         <span class="text-slate-400 block text-[10px]">Morteros (2026)</span>
-                        <span class="font-bold text-amber-400" id="kpi2LineMorteros">2 reclamos</span>
+                        <span class="font-bold text-amber-400" id="kpi2LineMorteros">0 reclamos</span>
                     </div>
                     <div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
                         <span class="text-slate-400 block text-[10px]">Maquila (2026)</span>
-                        <span class="font-bold text-emerald-400" id="kpi2LineMaquila">14 reclamos</span>
+                        <span class="font-bold text-emerald-400" id="kpi2LineMaquila">0 reclamos</span>
                     </div>
                 </div>
             </section>
 
-            <!-- SECCIÓN KPI 3: OBSOLESCENCIA INVENTARIO NC -->
             <section id="section-kpi3" class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-2">
@@ -271,10 +273,9 @@
                             <span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded border border-sky-500/30">KPI 3</span>
                             <h2 class="text-base font-semibold text-white">Obsolescencia: % Inventario NC / Total</h2>
                         </div>
-                        <span class="px-2 py-0.5 text-[11px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30 rounded-full">🎯 Meta Fija: ≤ 15.00%</span>
+                        <span class="px-2 py-0.5 text-[11px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30 rounded-full">Meta Fija: ≤ 15.00%</span>
                     </div>
                     <p class="text-xs text-slate-400 mb-2">Valores porcentuales en barras horizontales comparados contra la Meta de Obsolescencia Max (15%)</p>
-                    
                     <div class="h-80 w-full pt-2">
                         <canvas id="chartKpi3"></canvas>
                     </div>
@@ -282,76 +283,70 @@
 
                 <div class="mt-4 pt-3 border-t border-slate-800 text-xs flex justify-between items-center text-slate-400">
                     <span>Meta Fija del Indicador: <b>≤ 15.00%</b></span>
-                    <span class="text-slate-200" id="kpi3EvolText">Último registro (<b>Noviembre</b>): <b>15.85%</b> NC</span>
+                    <span class="text-slate-200" id="kpi3EvolText">Último registro: -</span>
                 </div>
             </section>
-
-        </div>
         </div>
     </main>
 
-    <!-- FOOTER DE DERECHOS -->
     <footer class="border-t border-slate-800 bg-slate-950 py-4 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
             Dashboard de Control de Calidad | Sistema Operativo de Gestión de No Conformidades
         </div>
     </footer>
 
-    <!-- LOGICA JAVASCRIPT Y GRAFICOS -->
     <script>
         lucide.createIcons();
         Chart.register(ChartDataLabels);
 
+        const STORAGE_KEY = 'kpi_calidad_2026_nov_v1';
         const TARGET_KPI1 = 2.00;
         const TARGET_KPI2 = 25;
         const TARGET_KPI3 = 15.00;
 
         const monthsKpi1 = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-        
-        // Dataset KPI 1 (Actualizado hasta Octubre con los datos reportados)
-        let dataKpi1 = {
+
+        // Datos base actualizados con Noviembre (índice 10)
+        const defaultKpi1 = {
             ADI: {
                 color: '#3b82f6',
-                fab: [298, 527.3, 491.2, 341, 472.8, 617.2, 496, 447, 485, 497, 0, 0],
+                fab: [298, 527.3, 491.2, 341, 472.8, 617.2, 496, 447, 485, 497, 388, 0],
                 ret: [5, 0, 5, 5, 5, 0, 0.58, 0.98, 11, 0, 0, 0]
             },
             Roofing: {
                 color: '#10b981',
-                fab: [123.9, 41.9, 42.5, 53.1, 55.5, 102, 89, 74, 42, 60, 0, 0],
-                ret: [0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0]
+                fab: [123.9, 41.9, 42.5, 53.1, 55.5, 102, 89, 74, 42, 60, 16, 0],
+                ret: [0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 5, 0]
             },
             Morteros: {
                 color: '#94a3b8',
-                fab: [581, 571, 491, 423, 317.7, 389.98, 423, 566, 726, 772.35, 0, 0],
-                ret: [0, 0, 0, 0, 0, 1.6, 0.24, 6.9, 3.725, 2.5, 0, 0]
+                fab: [581, 571, 491, 423, 317.7, 389.98, 423, 566, 726, 772.35, 433, 0],
+                ret: [0, 0, 0, 0, 0, 1.6, 0.24, 6.9, 3.725, 2.5, 2.3, 0]
             }
         };
 
-        // Dataset KPI 2 (Extendido hasta Mes 12 - Diciembre con 2025 editable y 2026 desglosado por línea)
         const monthsKpi2 = [
             'Mes 1 (Ene)', 'Mes 2 (Feb)', 'Mes 3 (Mar)', 'Mes 4 (Abr)',
             'Mes 5 (May)', 'Mes 6 (Jun)', 'Mes 7 (Jul)', 'Mes 8 (Ago)',
             'Mes 9 (Sep)', 'Mes 10 (Oct)', 'Mes 11 (Nov)', 'Mes 12 (Dic)'
         ];
-        let dataKpi2_2025 = [2, 2, 2, 3, 4, 2, 4, 3, 8, 5, 2, 1];
-        
-        let dataKpi2_2026_lines = [
-            { adi: 0, lam: 0, morteros: 0, maquila: 1 }, // Mes 1
-            { adi: 1, lam: 3, morteros: 1, maquila: 3 }, // Mes 2
-            { adi: 0, lam: 1, morteros: 0, maquila: 1 }, // Mes 3
-            { adi: 1, lam: 1, morteros: 0, maquila: 1 }, // Mes 4
-            { adi: 0, lam: 1, morteros: 1, maquila: 1 }, // Mes 5
-            { adi: 1, lam: 1, morteros: 0, maquila: 2 }, // Mes 6
-            { adi: 0, lam: 1, morteros: 0, maquila: 1 }, // Mes 7
-            { adi: 0, lam: 1, morteros: 0, maquila: 1 }, // Mes 8
-            { adi: 0, lam: 0, morteros: 0, maquila: 2 }, // Mes 9
-            { adi: 0, lam: 0, morteros: 0, maquila: 1 }, // Mes 10
-            { adi: 0, lam: 0, morteros: 0, maquila: 0 }, // Mes 11
-            { adi: 0, lam: 0, morteros: 0, maquila: 0 }  // Mes 12
+        const defaultKpi2_2025 = [2, 2, 2, 3, 4, 2, 4, 3, 8, 5, 2, 1];
+        const defaultKpi2_2026_lines = [
+            { adi: 0, lam: 0, morteros: 0, maquila: 1 },
+            { adi: 1, lam: 3, morteros: 1, maquila: 3 },
+            { adi: 0, lam: 1, morteros: 0, maquila: 1 },
+            { adi: 1, lam: 1, morteros: 0, maquila: 1 },
+            { adi: 0, lam: 1, morteros: 1, maquila: 1 },
+            { adi: 1, lam: 1, morteros: 0, maquila: 2 },
+            { adi: 0, lam: 1, morteros: 0, maquila: 1 },
+            { adi: 0, lam: 1, morteros: 0, maquila: 1 },
+            { adi: 0, lam: 0, morteros: 0, maquila: 2 },
+            { adi: 0, lam: 0, morteros: 0, maquila: 1 },
+            { adi: 0, lam: 0, morteros: 0, maquila: 0 },
+            { adi: 0, lam: 0, morteros: 0, maquila: 0 }
         ];
 
-        // Dataset KPI 3
-        let periodsKpi3 = [
+        const defaultKpi3 = [
             { period: 'Ene-Feb',    totalInv: 11889367890,    ncInv: 1954700365.92 },
             { period: 'Mar-Abr',    totalInv: 12234747515,    ncInv: 2247606691.43 },
             { period: 'May-Jun',    totalInv: 11505759552,    ncInv: 1943038934.00 },
@@ -363,13 +358,50 @@
             { period: 'Diciembre',  totalInv: 1,              ncInv: 0 }
         ];
 
-        const defaultKpi1 = JSON.parse(JSON.stringify(dataKpi1));
-        const defaultKpi2_2025 = [...dataKpi2_2025];
-        const defaultKpi2_2026_lines = JSON.parse(JSON.stringify(dataKpi2_2026_lines));
-        const defaultKpi3 = JSON.parse(JSON.stringify(periodsKpi3));
+        let dataKpi1 = structuredClone(defaultKpi1);
+        let dataKpi2_2025 = [...defaultKpi2_2025];
+        let dataKpi2_2026_lines = structuredClone(defaultKpi2_2026_lines);
+        let periodsKpi3 = structuredClone(defaultKpi3);
 
         let currentLineKpi1 = 'ADI';
         let chart1, chart2, chart3;
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.dataKpi1) dataKpi1 = parsed.dataKpi1;
+                if (Array.isArray(parsed.dataKpi2_2025)) dataKpi2_2025 = parsed.dataKpi2_2025;
+                if (Array.isArray(parsed.dataKpi2_2026_lines)) dataKpi2_2026_lines = parsed.dataKpi2_2026_lines;
+                if (Array.isArray(parsed.periodsKpi3)) periodsKpi3 = parsed.periodsKpi3;
+            } catch (e) {
+                console.warn('No se pudo leer localStorage:', e);
+            }
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                dataKpi1, dataKpi2_2025, dataKpi2_2026_lines, periodsKpi3
+            }));
+        }
+
+        function exportDataJSON() {
+            const payload = {
+                corte: 'Noviembre 2026',
+                dataKpi1,
+                dataKpi2_2025,
+                dataKpi2_2026_lines,
+                periodsKpi3
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'datos-kpi-calidad-2026.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
 
         function getKpi2MonthlyTotals() {
             return dataKpi2_2026_lines.map(m => m.adi + m.lam + m.morteros + m.maquila);
@@ -430,7 +462,7 @@
             const colors = pcts.map(v => v > TARGET_KPI3 ? '#f43f5e' : '#10b981');
 
             return {
-                labels: labels,
+                labels,
                 datasets: [
                     {
                         label: '% Obsolescencia NC',
@@ -452,14 +484,62 @@
             };
         }
 
+        function updateDashboardCards() {
+            // KPI 1 acumulado 3 líneas
+            let totalFab = 0, totalRet = 0;
+            Object.values(dataKpi1).forEach(line => {
+                totalFab += line.fab.reduce((a, b) => a + (Number(b) || 0), 0);
+                totalRet += line.ret.reduce((a, b) => a + (Number(b) || 0), 0);
+            });
+            const pct1 = totalFab > 0 ? (totalRet / totalFab) * 100 : 0;
+            document.getElementById('cardKpi1Fab').innerHTML = `${totalFab.toLocaleString('es-CO', { maximumFractionDigits: 1 })} <span class="text-xs font-normal text-slate-400">Ton Fab</span>`;
+            document.getElementById('cardKpi1Ret').textContent = `${totalRet.toLocaleString('es-CO', { maximumFractionDigits: 2 })} T`;
+            document.getElementById('cardKpi1Pct').textContent = `${pct1.toFixed(2)}%`;
+
+            // KPI 2
+            const total2025 = dataKpi2_2025.reduce((a, b) => a + b, 0);
+            const totals2026 = getKpi2MonthlyTotals();
+            const total2026 = totals2026.reduce((a, b) => a + b, 0);
+            const varPct = total2025 > 0 ? (((total2026 - total2025) / total2025) * 100).toFixed(1) : '0.0';
+            document.getElementById('cardKpi2Total2026').innerHTML = `${total2026} <span class="text-xs font-normal text-slate-400">Casos</span>`;
+            document.getElementById('cardKpi2Total2025').textContent = `${total2025} Casos`;
+            document.getElementById('cardKpi2Var').textContent = `${Number(varPct) > 0 ? '+' : ''}${varPct}% vs 2025`;
+
+            const linesSum = dataKpi2_2026_lines.reduce((acc, m) => ({
+                adi: acc.adi + m.adi,
+                lam: acc.lam + m.lam,
+                morteros: acc.morteros + m.morteros,
+                maquila: acc.maquila + m.maquila
+            }), { adi: 0, lam: 0, morteros: 0, maquila: 0 });
+            document.getElementById('kpi2LineAdi').textContent = `${linesSum.adi} reclamos`;
+            document.getElementById('kpi2LineLam').textContent = `${linesSum.lam} reclamos`;
+            document.getElementById('kpi2LineMorteros').textContent = `${linesSum.morteros} reclamos`;
+            document.getElementById('kpi2LineMaquila').textContent = `${linesSum.maquila} reclamos`;
+
+            // KPI 3
+            const validPeriods = periodsKpi3.filter(p => p.totalInv > 1);
+            const last = validPeriods[validPeriods.length - 1] || { period: '-', totalInv: 1, ncInv: 0 };
+            const lastPct = last.totalInv > 1 ? (last.ncInv / last.totalInv) * 100 : 0;
+            let maxPct = 0, maxPeriod = '-';
+            validPeriods.forEach(p => {
+                const v = (p.ncInv / p.totalInv) * 100;
+                if (v > maxPct) { maxPct = v; maxPeriod = p.period; }
+            });
+            const diffTarget = lastPct - TARGET_KPI3;
+            document.getElementById('cardKpi3LastPct').textContent = `${lastPct.toFixed(2)}%`;
+            document.getElementById('cardKpi3MaxPct').textContent = `${maxPct.toFixed(2)}% (${maxPeriod})`;
+            document.getElementById('cardKpi3Trend').textContent = diffTarget > 0 ? `Desviado +${diffTarget.toFixed(2)}%` : `En meta (${diffTarget.toFixed(2)}%)`;
+            document.getElementById('cardKpi3NcAmount').textContent = `$${(last.ncInv / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 0 })} M`;
+            document.getElementById('cardKpi3TotalAmount').textContent = `$${(last.totalInv / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 0 })} M`;
+            document.getElementById('kpi3EvolText').innerHTML = `Último registro (<b>${last.period}</b>): <b>${lastPct.toFixed(2)}%</b> NC`;
+        }
+
         function initDashboard() {
             loadFromLocalStorage();
             Chart.defaults.color = '#94a3b8';
             Chart.defaults.font.family = 'Inter';
 
-            // --- GRAFICO KPI 1 ---
-            const ctx1 = document.getElementById('chartKpi1').getContext('2d');
-            chart1 = new Chart(ctx1, {
+            chart1 = new Chart(document.getElementById('chartKpi1').getContext('2d'), {
                 type: 'bar',
                 data: getKpi1ChartData(currentLineKpi1),
                 options: {
@@ -470,68 +550,29 @@
                     plugins: {
                         legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
                         datalabels: {
-                            display: function(context) {
-                                if (context.dataset.label.includes('Meta')) return false;
-                                return context.dataset.data[context.dataIndex] > 0;
-                            },
-                            formatter: function(value, context) {
-                                if (context.dataset.type === 'line' && context.dataset.label.includes('% NC')) {
-                                    return value.toFixed(2) + '%';
-                                } else if (context.dataset.type === 'bar') {
-                                    return value >= 100 ? value.toFixed(0) : value.toFixed(1);
-                                }
-                                return '';
-                            },
+                            display: ctx => !ctx.dataset.label.includes('Meta') && ctx.dataset.data[ctx.dataIndex] > 0,
+                            formatter: (val, ctx) => ctx.dataset.type === 'line' ? val.toFixed(2) + '%' : (val >= 100 ? val.toFixed(0) : val.toFixed(1)),
                             anchor: 'end',
-                            align: function(context) {
-                                return context.dataset.type === 'line' ? 'top' : 'end';
-                            },
-                            color: function(context) {
-                                if (context.dataset.type === 'line') {
-                                    return context.dataset.data[context.dataIndex] > TARGET_KPI1 ? '#f43f5e' : '#34d399';
-                                }
-                                return '#e2e8f0';
-                            },
+                            align: ctx => ctx.dataset.type === 'line' ? 'top' : 'end',
+                            color: ctx => ctx.dataset.type === 'line' ? (ctx.dataset.data[ctx.dataIndex] > TARGET_KPI1 ? '#f43f5e' : '#34d399') : '#e2e8f0',
                             font: { weight: 'bold', size: 10 }
                         }
                     },
                     scales: {
-                        y: {
-                            type: 'linear', position: 'left',
-                            title: { display: true, text: 'Ton Fabricadas', color: '#94a3b8', font: { size: 11 } },
-                            grid: { color: '#1e293b' }
-                        },
-                        y1: {
-                            type: 'linear', position: 'right',
-                            title: { display: true, text: '% NC', color: '#f43f5e', font: { size: 11 } },
-                            grid: { drawOnChartArea: false },
-                            ticks: { callback: v => v + '%' },
-                            max: 3.0
-                        },
+                        y: { type: 'linear', position: 'left', title: { display: true, text: 'Ton Fabricadas' }, grid: { color: '#1e293b' } },
+                        y1: { type: 'linear', position: 'right', title: { display: true, text: '% NC', color: '#f43f5e' }, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' }, max: 3.5 },
                         x: { grid: { display: false }, ticks: { font: { size: 10 } } }
                     }
                 }
             });
 
-            // --- GRAFICO KPI 2 ---
-            const ctx2 = document.getElementById('chartKpi2').getContext('2d');
-            chart2 = new Chart(ctx2, {
+            chart2 = new Chart(document.getElementById('chartKpi2').getContext('2d'), {
                 type: 'bar',
                 data: {
                     labels: monthsKpi2,
                     datasets: [
-                        {
-                            label: 'SUM de 2025',
-                            data: dataKpi2_2025,
-                            backgroundColor: '#64748b',
-                            borderRadius: 4
-                        },
-                        {
-                            label: 'SUM de 2026',
-                            data: getKpi2MonthlyTotals(),
-                            backgroundColor: '#38bdf8',
-                            borderRadius: 4
-                        }
+                        { label: 'SUM de 2025', data: dataKpi2_2025, backgroundColor: '#64748b', borderRadius: 4 },
+                        { label: 'SUM de 2026', data: getKpi2MonthlyTotals(), backgroundColor: '#38bdf8', borderRadius: 4 }
                     ]
                 },
                 options: {
@@ -540,380 +581,204 @@
                     layout: { padding: { top: 25 } },
                     plugins: {
                         legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
-                        datalabels: {
-                            display: function(context) {
-                                return context.dataset.data[context.dataIndex] > 0;
-                            },
-                            anchor: 'end',
-                            align: 'end',
-                            color: '#f8fafc',
-                            font: { weight: 'bold', size: 10 }
-                        }
+                        datalabels: { display: ctx => ctx.dataset.data[ctx.dataIndex] > 0, anchor: 'end', align: 'end', color: '#f8fafc', font: { weight: 'bold', size: 10 } }
                     },
                     scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: '#1e293b' },
-                            title: { display: true, text: '# Reclamos Reportados', color: '#94a3b8', font: { size: 11 } }
-                        },
+                        y: { beginAtZero: true, grid: { color: '#1e293b' }, title: { display: true, text: '# Reclamos Reportados' } },
                         x: { grid: { display: false }, ticks: { font: { size: 9 } } }
                     }
                 }
             });
 
-            // --- GRAFICO KPI 3 ---
-            const ctx3 = document.getElementById('chartKpi3').getContext('2d');
-            chart3 = new Chart(ctx3, {
+            chart3 = new Chart(document.getElementById('chartKpi3').getContext('2d'), {
                 type: 'bar',
                 data: getKpi3ChartData(),
                 options: {
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    layout: { padding: { right: 45 } },
+                    layout: { padding: { right: 35 } },
                     plugins: {
                         legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
                         datalabels: {
-                            display: function(context) {
-                                return context.dataset.type !== 'line' && context.dataset.data[context.dataIndex] > 0;
-                            },
+                            display: ctx => !ctx.dataset.label.includes('Meta') && ctx.dataset.data[ctx.dataIndex] > 0,
                             formatter: v => v.toFixed(2) + '%',
                             anchor: 'end',
-                            align: 'end',
+                            align: 'right',
                             color: '#f8fafc',
                             font: { weight: 'bold', size: 10 }
                         }
                     },
                     scales: {
-                        x: {
-                            beginAtZero: true,
-                            max: 35,
-                            grid: { color: '#1e293b' },
-                            ticks: { callback: v => v + '%' }
-                        },
+                        x: { beginAtZero: true, grid: { color: '#1e293b' }, ticks: { callback: v => v + '%' } },
                         y: { grid: { display: false }, ticks: { font: { size: 10 } } }
                     }
                 }
             });
 
-            refreshAllSummaries();
+            updateDashboardCards();
+        }
+
+        function refreshAllCharts() {
+            chart1.data = getKpi1ChartData(currentLineKpi1);
+            chart1.update();
+            chart2.data.datasets[0].data = dataKpi2_2025;
+            chart2.data.datasets[1].data = getKpi2MonthlyTotals();
+            chart2.update();
+            chart3.data = getKpi3ChartData();
+            chart3.update();
+            updateDashboardCards();
         }
 
         function switchLineKpi1(line) {
             currentLineKpi1 = line;
             ['ADI', 'Roofing', 'Morteros'].forEach(l => {
-                const btn = document.getElementById('btn' + l);
-                if (l === line) {
-                    btn.className = 'px-3 py-1 text-xs font-semibold rounded-md transition-all bg-indigo-600 text-white shadow';
-                } else {
-                    btn.className = 'px-3 py-1 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white';
-                }
+                const btn = document.getElementById(`btn${l}`);
+                btn.className = l === line
+                    ? 'px-3 py-1 text-xs font-semibold rounded-md transition-all bg-indigo-600 text-white shadow'
+                    : 'px-3 py-1 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white';
             });
             chart1.data = getKpi1ChartData(line);
             chart1.update();
         }
 
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('btn-' + tabId).classList.add('active');
-
-            const s1 = document.getElementById('section-kpi1');
-            const s2 = document.getElementById('section-kpi2');
-            const s3 = document.getElementById('section-kpi3');
-
-            if (tabId === 'tab-all') {
-                s1.style.display = 'block';
-                s2.style.display = 'flex';
-                s3.style.display = 'flex';
-            } else if (tabId === 'tab-kpi1') {
-                s1.style.display = 'block';
-                s2.style.display = 'none';
-                s3.style.display = 'none';
-            } else if (tabId === 'tab-kpi2') {
-                s1.style.display = 'none';
-                s2.style.display = 'flex';
-                s3.style.display = 'none';
-            } else if (tabId === 'tab-kpi3') {
-                s1.style.display = 'none';
-                s2.style.display = 'none';
-                s3.style.display = 'flex';
-            }
+        function switchTab(tab) {
+            ['tab-all', 'tab-kpi1', 'tab-kpi2', 'tab-kpi3'].forEach(id => {
+                document.getElementById(`btn-${id}`).classList.toggle('active', id === tab);
+            });
+            document.getElementById('section-kpi1').classList.toggle('hidden', tab !== 'tab-all' && tab !== 'tab-kpi1');
+            document.getElementById('section-kpi2').classList.toggle('hidden', tab !== 'tab-all' && tab !== 'tab-kpi2');
+            document.getElementById('section-kpi3').classList.toggle('hidden', tab !== 'tab-all' && tab !== 'tab-kpi3');
         }
 
-        // --- MODAL Y FORMULARIO DINÁMICO ---
         function toggleEditModal() {
             const modal = document.getElementById('editModal');
             modal.classList.toggle('hidden');
-            if (!modal.classList.contains('hidden')) {
-                updateEditFormFields();
-            }
+            if (!modal.classList.contains('hidden')) updateEditFormFields();
         }
 
         function updateEditFormFields() {
             const kpi = document.getElementById('selectKpiToEdit').value;
             const container = document.getElementById('dynamicFormFields');
-            container.innerHTML = '';
 
             if (kpi === 'kpi1') {
                 container.innerHTML = `
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Línea de Producción:</label>
-                        <select id="editKpi1Line" onchange="preloadKpi1Values()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                        <label class="block text-xs text-slate-400 mb-1">Línea</label>
+                        <select id="editLine" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
                             <option value="ADI">ADI</option>
                             <option value="Roofing">Roofing</option>
                             <option value="Morteros">Morteros</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Mes:</label>
-                        <select id="editKpi1Month" onchange="preloadKpi1Values()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                            ${monthsKpi1.map((m, i) => `<option value="${i}">${m}</option>`).join('')}
+                        <label class="block text-xs text-slate-400 mb-1">Mes</label>
+                        <select id="editMonthIdx" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                            ${monthsKpi1.map((m, i) => `<option value="${i}" ${i === 10 ? 'selected' : ''}>${m}</option>`).join('')}
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Toneladas Fabricadas:</label>
-                        <input type="number" step="0.01" id="editKpi1Fab" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                        <label class="block text-xs text-slate-400 mb-1">Ton Fabricadas</label>
+                        <input id="editFab" type="number" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Toneladas Retenidas:</label>
-                        <input type="number" step="0.001" id="editKpi1Ret" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                        <label class="block text-xs text-slate-400 mb-1">Ton Retenidas</label>
+                        <input id="editRet" type="number" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
                     </div>
                 `;
-                preloadKpi1Values();
+                const syncInputs = () => {
+                    const l = document.getElementById('editLine').value;
+                    const idx = Number(document.getElementById('editMonthIdx').value);
+                    document.getElementById('editFab').value = dataKpi1[l].fab[idx] ?? 0;
+                    document.getElementById('editRet').value = dataKpi1[l].ret[idx] ?? 0;
+                };
+                document.getElementById('editLine').onchange = syncInputs;
+                document.getElementById('editMonthIdx').onchange = syncInputs;
+                syncInputs();
             } else if (kpi === 'kpi2') {
                 container.innerHTML = `
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1">Mes (Enero a Diciembre):</label>
-                        <select id="editKpi2Month" onchange="preloadKpi2Values()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                            ${monthsKpi2.map((m, i) => `<option value="${i}">${m}</option>`).join('')}
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs text-slate-400 mb-1">Mes</label>
+                        <select id="editKpi2Idx" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                            ${monthsKpi2.map((m, i) => `<option value="${i}" ${i === 10 ? 'selected' : ''}>${m}</option>`).join('')}
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Total Reclamos Año 2025 (Mes):</label>
-                        <input type="number" min="0" id="editKpi2Year2025" class="w-full bg-slate-950 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
-                    <div class="sm:col-span-2 border-t border-slate-800 pt-2 mt-1">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Desglose Año 2026 por Línea / Maquila</span>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-indigo-400 mb-1">Reclamos ADI (2026):</label>
-                        <input type="number" min="0" id="editKpi2Adi" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-sky-400 mb-1">Reclamos LAM (2026):</label>
-                        <input type="number" min="0" id="editKpi2Lam" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-amber-400 mb-1">Reclamos Morteros (2026):</label>
-                        <input type="number" min="0" id="editKpi2Morteros" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-emerald-400 mb-1">Reclamos Maquila (2026):</label>
-                        <input type="number" min="0" id="editKpi2Maquila" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
+                    <div><label class="block text-xs text-slate-400 mb-1">2025</label><input id="edit2025" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
+                    <div><label class="block text-xs text-slate-400 mb-1">ADI 2026</label><input id="editAdi" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
+                    <div><label class="block text-xs text-slate-400 mb-1">LAM 2026</label><input id="editLam" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
+                    <div><label class="block text-xs text-slate-400 mb-1">Morteros 2026</label><input id="editMor" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs text-slate-400 mb-1">Maquila 2026</label><input id="editMaq" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
                 `;
-                preloadKpi2Values();
-            } else if (kpi === 'kpi3') {
+                const syncKpi2 = () => {
+                    const idx = Number(document.getElementById('editKpi2Idx').value);
+                    const m = dataKpi2_2026_lines[idx];
+                    document.getElementById('edit2025').value = dataKpi2_2025[idx];
+                    document.getElementById('editAdi').value = m.adi;
+                    document.getElementById('editLam').value = m.lam;
+                    document.getElementById('editMor').value = m.morteros;
+                    document.getElementById('editMaq').value = m.maquila;
+                };
+                document.getElementById('editKpi2Idx').onchange = syncKpi2;
+                syncKpi2();
+            } else {
                 container.innerHTML = `
                     <div class="sm:col-span-2">
-                        <label class="block text-xs text-slate-400 mb-1">Periodo:</label>
-                        <select id="editKpi3Period" onchange="preloadKpi3Values()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                            ${periodsKpi3.map((p, i) => `<option value="${i}">${p.period}</option>`).join('')}
+                        <label class="block text-xs text-slate-400 mb-1">Periodo</label>
+                        <select id="editKpi3Idx" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                            ${periodsKpi3.map((p, i) => `<option value="${i}" ${p.period === 'Noviembre' ? 'selected' : ''}>${p.period}</option>`).join('')}
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1">Suma Total Inventario ($):</label>
-                        <input type="number" step="0.01" id="editKpi3Total" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1">Suma Total Inventario NC ($):</label>
-                        <input type="number" step="0.01" id="editKpi3Nc" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                    </div>
+                    <div><label class="block text-xs text-slate-400 mb-1">Inventario Total ($)</label><input id="editTotalInv" type="number" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
+                    <div><label class="block text-xs text-slate-400 mb-1">Inventario NC ($)</label><input id="editNcInv" type="number" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></div>
                 `;
-                preloadKpi3Values();
+                const syncKpi3 = () => {
+                    const p = periodsKpi3[Number(document.getElementById('editKpi3Idx').value)];
+                    document.getElementById('editTotalInv').value = p.totalInv;
+                    document.getElementById('editNcInv').value = p.ncInv;
+                };
+                document.getElementById('editKpi3Idx').onchange = syncKpi3;
+                syncKpi3();
             }
-        }
-
-        function preloadKpi1Values() {
-            const line = document.getElementById('editKpi1Line').value;
-            const idx = parseInt(document.getElementById('editKpi1Month').value);
-            document.getElementById('editKpi1Fab').value = dataKpi1[line].fab[idx];
-            document.getElementById('editKpi1Ret').value = dataKpi1[line].ret[idx];
-        }
-
-        function preloadKpi2Values() {
-            const idx = parseInt(document.getElementById('editKpi2Month').value);
-            const m = dataKpi2_2026_lines[idx];
-            document.getElementById('editKpi2Year2025').value = dataKpi2_2025[idx];
-            document.getElementById('editKpi2Adi').value = m.adi;
-            document.getElementById('editKpi2Lam').value = m.lam;
-            document.getElementById('editKpi2Morteros').value = m.morteros;
-            document.getElementById('editKpi2Maquila').value = m.maquila;
-        }
-
-        function preloadKpi3Values() {
-            const idx = parseInt(document.getElementById('editKpi3Period').value);
-            document.getElementById('editKpi3Total').value = periodsKpi3[idx].totalInv;
-            document.getElementById('editKpi3Nc').value = periodsKpi3[idx].ncInv;
         }
 
         function handleDataUpdate(e) {
             e.preventDefault();
             const kpi = document.getElementById('selectKpiToEdit').value;
-
             if (kpi === 'kpi1') {
-                const line = document.getElementById('editKpi1Line').value;
-                const idx = parseInt(document.getElementById('editKpi1Month').value);
-                dataKpi1[line].fab[idx] = parseFloat(document.getElementById('editKpi1Fab').value) || 0;
-                dataKpi1[line].ret[idx] = parseFloat(document.getElementById('editKpi1Ret').value) || 0;
-                switchLineKpi1(line);
+                const l = document.getElementById('editLine').value;
+                const idx = Number(document.getElementById('editMonthIdx').value);
+                dataKpi1[l].fab[idx] = Number(document.getElementById('editFab').value) || 0;
+                dataKpi1[l].ret[idx] = Number(document.getElementById('editRet').value) || 0;
             } else if (kpi === 'kpi2') {
-                const idx = parseInt(document.getElementById('editKpi2Month').value);
-                dataKpi2_2025[idx] = parseInt(document.getElementById('editKpi2Year2025').value) || 0;
+                const idx = Number(document.getElementById('editKpi2Idx').value);
+                dataKpi2_2025[idx] = Number(document.getElementById('edit2025').value) || 0;
                 dataKpi2_2026_lines[idx] = {
-                    adi: parseInt(document.getElementById('editKpi2Adi').value) || 0,
-                    lam: parseInt(document.getElementById('editKpi2Lam').value) || 0,
-                    morteros: parseInt(document.getElementById('editKpi2Morteros').value) || 0,
-                    maquila: parseInt(document.getElementById('editKpi2Maquila').value) || 0
+                    adi: Number(document.getElementById('editAdi').value) || 0,
+                    lam: Number(document.getElementById('editLam').value) || 0,
+                    morteros: Number(document.getElementById('editMor').value) || 0,
+                    maquila: Number(document.getElementById('editMaq').value) || 0
                 };
-                chart2.data.datasets[0].data = dataKpi2_2025;
-                chart2.data.datasets[1].data = getKpi2MonthlyTotals();
-                chart2.update();
-            } else if (kpi === 'kpi3') {
-                const idx = parseInt(document.getElementById('editKpi3Period').value);
-                periodsKpi3[idx].totalInv = parseFloat(document.getElementById('editKpi3Total').value) || 1;
-                periodsKpi3[idx].ncInv = parseFloat(document.getElementById('editKpi3Nc').value) || 0;
-                chart3.data = getKpi3ChartData();
-                chart3.update();
+            } else {
+                const idx = Number(document.getElementById('editKpi3Idx').value);
+                periodsKpi3[idx].totalInv = Number(document.getElementById('editTotalInv').value) || 0;
+                periodsKpi3[idx].ncInv = Number(document.getElementById('editNcInv').value) || 0;
             }
-
             saveToLocalStorage();
-            refreshAllSummaries();
+            refreshAllCharts();
             toggleEditModal();
-        }
-
-        // --- ACTUALIZACIÓN DE TARJETAS Y TABLAS ---
-        function refreshAllSummaries() {
-            // 1. Resumen KPI 1
-            let totalFab = 0, totalRet = 0;
-            ['ADI', 'Roofing', 'Morteros'].forEach(l => {
-                totalFab += dataKpi1[l].fab.reduce((a, b) => a + b, 0);
-                totalRet += dataKpi1[l].ret.reduce((a, b) => a + b, 0);
-            });
-            const pctKpi1 = totalFab > 0 ? ((totalRet / totalFab) * 100).toFixed(2) : '0.00';
-            document.getElementById('cardKpi1Fab').innerHTML = `${totalFab.toLocaleString('en-US', { maximumFractionDigits: 1 })} <span class="text-xs font-normal text-slate-400">Ton Fab</span>`;
-            document.getElementById('cardKpi1Ret').textContent = `${totalRet.toFixed(2)} T`;
-            document.getElementById('cardKpi1Pct').textContent = `${pctKpi1}%`;
-
-            // 2. Resumen KPI 2 (Suma de las 4 líneas + 2025 y actualización de tarjetas)
-            let sumAdi = 0, sumLam = 0, sumMorteros = 0, sumMaquila = 0;
-            dataKpi2_2026_lines.forEach(m => {
-                sumAdi += m.adi;
-                sumLam += m.lam;
-                sumMorteros += m.morteros;
-                sumMaquila += m.maquila;
-            });
-
-            const total2026 = sumAdi + sumLam + sumMorteros + sumMaquila;
-            const total2025 = dataKpi2_2025.reduce((a, b) => a + b, 0);
-            const varPct = total2025 > 0 ? (((total2026 - total2025) / total2025) * 100).toFixed(1) : '0.0';
-
-            // Tarjetas inferiores de línea
-            document.getElementById('kpi2LineAdi').textContent = `${sumAdi} reclamos`;
-            document.getElementById('kpi2LineLam').textContent = `${sumLam} reclamos`;
-            document.getElementById('kpi2LineMorteros').textContent = `${sumMorteros} reclamos`;
-            document.getElementById('kpi2LineMaquila').textContent = `${sumMaquila} reclamos`;
-
-            // Tarjeta superior KPI 2
-            document.getElementById('cardKpi2Total2026').innerHTML = `${total2026} <span class="text-xs font-normal text-slate-400">Casos</span>`;
-            document.getElementById('cardKpi2Total2025').textContent = `${total2025} Casos`;
-            const varEl = document.getElementById('cardKpi2Var');
-            varEl.textContent = `${varPct > 0 ? '+' : ''}${varPct}% vs 2025`;
-            varEl.className = parseFloat(varPct) <= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold';
-
-            // 3. Resumen KPI 3 y Tabla
-            let maxPct = 0, maxPeriod = '';
-            let lastValid = periodsKpi3[0];
-
-            periodsKpi3.forEach(p => {
-                if (p.totalInv > 1) {
-                    lastValid = p;
-                    const pct = (p.ncInv / p.totalInv) * 100;
-                    if (pct > maxPct) {
-                        maxPct = pct;
-                        maxPeriod = p.period.substring(0, 3);
-                    }
-                    const ok = pct <= TARGET_KPI3;
-                    tbody.innerHTML += `
-                        <tr class="hover:bg-slate-800/40 transition-colors">
-                            <td class="px-5 py-3 font-sans font-semibold text-white">${p.period}</td>
-                            <td class="px-5 py-3 text-right text-slate-300">$${p.totalInv.toLocaleString('es-CO', { maximumFractionDigits: 0 })}</td>
-                            <td class="px-5 py-3 text-right text-rose-400">$${p.ncInv.toLocaleString('es-CO', { maximumFractionDigits: 0 })}</td>
-                            <td class="px-5 py-3 text-right font-bold ${ok ? 'text-emerald-400' : 'text-rose-400'}">${pct.toFixed(2)}%</td>
-                            <td class="px-5 py-3 text-center text-slate-400">≤ 15.00%</td>
-                            <td class="px-5 py-3 text-center">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-sans font-bold ${ok ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'}">
-                                    ${ok ? 'Cumple Meta' : 'Fuera de Meta'}
-                                </span>
-                            </td>
-                        </tr>
-                    `;
-                }
-            });
-
-            const lastPct = ((lastValid.ncInv / lastValid.totalInv) * 100).toFixed(2);
-            const diff = (parseFloat(lastPct) - TARGET_KPI3).toFixed(2);
-            document.getElementById('cardKpi3LastPct').textContent = `${lastPct}%`;
-            document.getElementById('cardKpi3MaxPct').textContent = `${maxPct.toFixed(2)}% (${maxPeriod})`;
-            document.getElementById('cardKpi3Trend').textContent = diff > 0 ? `Desviado +${diff}%` : `En Meta (${diff}%)`;
-            document.getElementById('cardKpi3NcAmount').textContent = `$${Math.round(lastValid.ncInv / 1000000).toLocaleString('en-US')} M`;
-            document.getElementById('cardKpi3TotalAmount').textContent = `$${Math.round(lastValid.totalInv / 1000000).toLocaleString('en-US')} M`;
-            document.getElementById('kpi3EvolText').innerHTML = `Último registro (<b>${lastValid.period}</b>): <b>${lastPct}%</b> NC`;
-        }
-
-        // --- PERSISTENCIA EN LOCALSTORAGE ---
-        function saveToLocalStorage() {
-            localStorage.setItem('calidad_kpi1_oct_2026', JSON.stringify(dataKpi1));
-            localStorage.setItem('calidad_kpi2_2025', JSON.stringify(dataKpi2_2025));
-            localStorage.setItem('calidad_kpi2_lines_2026', JSON.stringify(dataKpi2_2026_lines));
-            localStorage.setItem('calidad_kpi3_2026', JSON.stringify(periodsKpi3));
-        }
-
-        function loadFromLocalStorage() {
-            const s1 = localStorage.getItem('calidad_kpi1_oct_2026');
-            const s2_25 = localStorage.getItem('calidad_kpi2_2025');
-            const s2_26 = localStorage.getItem('calidad_kpi2_lines_2026');
-            const s3 = localStorage.getItem('calidad_kpi3_2026');
-            if (s1) dataKpi1 = JSON.parse(s1);
-            if (s2_25) dataKpi2_2025 = JSON.parse(s2_25);
-            if (s2_26) dataKpi2_2026_lines = JSON.parse(s2_26);
-            if (s3) periodsKpi3 = JSON.parse(s3);
         }
 
         function resetToDefaultData() {
-            if (!confirm('¿Deseas restablecer todos los datos a los valores originales?')) return;
-            localStorage.removeItem('calidad_kpi1_2026');
-            localStorage.removeItem('calidad_kpi1_oct_2026');
-            localStorage.removeItem('calidad_kpi2_2025');
-            localStorage.removeItem('calidad_kpi2_lines_2026');
-            localStorage.removeItem('calidad_kpi3_2026');
-            dataKpi1 = JSON.parse(JSON.stringify(defaultKpi1));
+            localStorage.removeItem(STORAGE_KEY);
+            dataKpi1 = structuredClone(defaultKpi1);
             dataKpi2_2025 = [...defaultKpi2_2025];
-            dataKpi2_2026_lines = JSON.parse(JSON.stringify(defaultKpi2_2026_lines));
-            periodsKpi3 = JSON.parse(JSON.stringify(defaultKpi3));
-
-            switchLineKpi1(currentLineKpi1);
-            chart2.data.datasets[0].data = dataKpi2_2025;
-            chart2.data.datasets[1].data = getKpi2MonthlyTotals();
-            chart2.update();
-            chart3.data = getKpi3ChartData();
-            chart3.update();
-
-            refreshAllSummaries();
-            toggleEditModal();
+            dataKpi2_2026_lines = structuredClone(defaultKpi2_2026_lines);
+            periodsKpi3 = structuredClone(defaultKpi3);
+            refreshAllCharts();
+            updateEditFormFields();
         }
 
-        window.addEventListener('DOMContentLoaded', initDashboard);
+        initDashboard();
     </script>
 </body>
 </html>
